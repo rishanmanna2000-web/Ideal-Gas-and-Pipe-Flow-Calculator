@@ -1,20 +1,53 @@
-# Ideal-Gas-and-Pipe-Flow-Calculator
-Engineers often need quick calculations for state properties (like pressure and temperature changes in a closed system) or flow characteristics (like Reynolds number to determine if flow is laminar or turbulent). Manually solving these repetitive equations is time-consuming and error-prone. A specialized calculator speeds up this process.
+# Ideal Gas & Pipe Flow Calculator
 
-Manual calculation of engineering formulas is prone to simple arithmetic errors, especially when rearranging equations to solve for different variables (e.g., isolating T in PV=nRT). Furthermore, students often forget specific constants (like the Universal Gas Constant R) or the thresholds for flow regimes. There is a need for a lightweight, digital tool that:
+A lightweight **Python CLI engineering calculator** for solving **Ideal Gas Law (`PV = nRT`)** state equations and classifying **pipe flow regimes** using the **Reynolds Number (`Re`)**.
 
----Handles equation rearrangement automatically.
+## Features
 
----Validates user input (e.g., preventing negative absolute temperature).
+- **Mode 1 — Ideal Gas Law Solver (`PV = nRT`):**
+  - Automatically rearranges the equation to solve for whichever single variable (`P`, `V`, `n`, or `T`) you mark as `x`.
+  - Uses `R = 8.314 J/(mol·K)` and validates absolute temperature (`T > 0 K`) plus division-by-zero errors.
+- **Mode 2 — Pipe Flow Analysis (Reynolds Number):**
+  - Computes $\text{Re} = \frac{\rho \cdot v \cdot D}{\mu}$ from fluid density ($\rho$), velocity ($v$), pipe diameter ($D$), and dynamic viscosity ($\mu$).
+  - Classifies the flow regime automatically:
+    | Reynolds Number (`Re`) | Flow Regime |
+    | :--- | :--- |
+    | `Re < 2000` | Laminar Flow |
+    | `2000 <= Re <= 4000` | Transitional Flow |
+    | `Re > 4000` | Turbulent Flow |
+- **Input Validation:** Guards against non-numeric inputs, invalid temperature values, and zero-division edge cases.
 
----Provides immediate, clear results with units.
+## Requirements
 
+- **Python 3.8+** (uses only the Python standard library — no external packages needed)
 
+## Getting Started
 
-The tool offers two main modes:
+Run the calculator directly from your terminal:
 
-Mode 1: Ideal Gas Law PV=nRT Calculation
-The user provides three of the four main variables (Pressure , Volume , Moles , Temperature), and the program calculates the missing one.Constants: You'll need to define the universal gas constant .Logic: Use conditional statements to determine which variable the user omitted and solve for it.
+```bash
+python "Ideal Gas and Pipe Flow Calculator.py"
+```
 
-Mode 2: Pipe Flow Analysis (Laminar vs. Turbulent)
-Calculate the Reynolds Number  to determine the flow regime in a pipe. .Logic:Get the four necessary inputs from the user.Calculate Re. Report the result and classify the flow: Re < 2000 : Laminar flow
+## Example Usage
+
+```text
+=============================================
+    Engineering Calculation Tool Menu
+=============================================
+1. Solve Ideal Gas Law (PV=nRT)
+2. Calculate Reynolds Number (Pipe Flow)
+3. Exit
+Enter your choice (1, 2, or 3): 1
+
+--- 1. Ideal Gas Law (PV = nRT) Solver ---
+Using Universal Gas Constant R = 8.314 J/(mol·K)
+Enter 'x' for the variable you want to solve for.
+Pressure (P, Pa): x
+Volume (V, m³): 0.025
+Moles (n, mol): 1
+Temperature (T, K): 300
+-----------------------------------
+Solution: P = 99768.0000 Pa
+-----------------------------------
+```
